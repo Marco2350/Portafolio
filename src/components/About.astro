@@ -1,0 +1,62 @@
+---
+import { site } from '@data/site';
+import Icon from '@components/Icon.astro';
+
+const facts = [
+  { icon: 'map-pin',    label: 'Ubicación',  value: 'Honduras' },
+  { icon: 'briefcase',  label: 'Enfoque',    value: 'Fullstack + Creativo' },
+  { icon: 'sparkles',   label: 'Disponible', value: 'Sí, 2026' },
+  { icon: 'book-open',  label: 'Idiomas',    value: 'Español · Inglés' },
+] as const;
+---
+
+<section id="sobre-mi" class="px-4 py-16 md:py-24">
+  <div class="mx-auto max-w-content">
+    <!-- Section label -->
+    <div class="mb-8 flex items-center gap-2 text-ink/65" data-reveal>
+      <Icon name="sparkles" size={14} class="text-accent" />
+      <span class="label">Sobre mí</span>
+    </div>
+
+    <div class="card p-8 md:p-12">
+      <div class="grid gap-10 md:grid-cols-12 md:gap-12">
+        <!-- Heading + bio -->
+        <div class="md:col-span-7" data-reveal style="--reveal-delay: 80ms">
+          <h2 class="display text-display-sm md:text-display">
+            Construyo cosas que <span class="text-accent">funcionan</span> y que se <span class="text-accent">sienten bien</span>.
+          </h2>
+
+          <div class="mt-8 space-y-5 text-base leading-relaxed text-ink/80 md:text-lg">
+            {site.longBio.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+
+        <!-- Quick facts card -->
+        <div class="md:col-span-5" data-reveal style="--reveal-delay: 200ms">
+          <div class="card-inner p-6">
+            <div class="flex items-center gap-2 text-ink/65">
+              <Icon name="folder" size={14} />
+              <span class="label">Resumen</span>
+            </div>
+            <dl class="mt-5 space-y-3">
+              {
+                facts.map((fact) => (
+                  <div class="flex items-center justify-between gap-4 border-b border-line py-2.5 last:border-b-0">
+                    <dt class="flex items-center gap-2 text-sm text-ink/75">
+                      <Icon name={fact.icon} size={14} class="text-ink/55" />
+                      {fact.label}
+                    </dt>
+                    <dd class="text-sm font-medium text-ink">{fact.value}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            <div class="mt-5 border-t border-line pt-4">
+              <p class="font-mono text-xs text-ink/55">{site.location}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,223 @@
+---
+import { site } from '@data/site';
+import Icon from '@components/Icon.astro';
+
+const channels = [
+  { icon: 'mail',      label: 'Email',     value: site.email,                  href: `mailto:${site.email}`, rel: 'me' },
+  { icon: 'github',    label: 'GitHub',    value: '@Marco2350',                href: site.socials.github,    rel: 'me noopener noreferrer' },
+  { icon: 'linkedin',  label: 'LinkedIn',  value: 'Marco Palma Rivera',        href: site.socials.linkedin,  rel: 'me noopener noreferrer' },
+  { icon: 'instagram', label: 'Instagram', value: '@marco_palma06',            href: site.socials.instagram, rel: 'me noopener noreferrer' },
+] as const;
+---
+
+<section id="contacto" class="px-4 py-16 md:py-24">
+  <div class="mx-auto max-w-content">
+    <!-- Section label -->
+    <div class="mb-8 flex items-center gap-2 text-ink/65" data-reveal>
+      <Icon name="mail" size={14} class="text-accent" />
+      <span class="label">Contacto</span>
+    </div>
+
+    <div class="card p-6 md:p-10">
+      <div class="text-center md:text-left" data-reveal style="--reveal-delay: 80ms">
+        <h2 class="display text-display-sm md:text-display">
+          ¿Tienes una <span class="text-accent">idea</span>?
+          <br />
+          Conversemos.
+        </h2>
+        <p class="mt-4 max-w-prose text-base text-ink/80 md:text-lg">
+          Trabajo con marcas, startups y agencias que quieren construir
+          experiencias digitales con criterio. Si tu proyecto necesita código
+          sólido y dirección creativa, estamos en sintonía.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-4 md:mt-12 md:grid-cols-5 md:gap-6">
+        <!-- LEFT: Contact info -->
+        <div
+          class="card-inner flex flex-col p-6 md:col-span-2"
+          data-reveal
+          style="--reveal-delay: 160ms"
+        >
+          <div class="flex items-center gap-2 text-ink/65">
+            <Icon name="sparkles" size={14} class="text-accent" />
+            <span class="label">Información</span>
+          </div>
+
+          <!-- Meta -->
+          <dl class="mt-5 space-y-3.5">
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 flex size-8 items-center justify-center rounded-lg border border-line-strong bg-paper-100 text-ink/75">
+                <Icon name="map-pin" size={14} />
+              </span>
+              <div>
+                <dt class="text-xs text-ink/55">Ubicación</dt>
+                <dd class="text-sm text-ink">El Progreso, Yoro · HN</dd>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 flex size-8 items-center justify-center rounded-lg border border-line-strong bg-paper-100 text-ink/75">
+                <Icon name="clock" size={14} />
+              </span>
+              <div>
+                <dt class="text-xs text-ink/55">Zona horaria</dt>
+                <dd class="text-sm text-ink">GMT-6 · Central America</dd>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 flex size-8 items-center justify-center rounded-lg border border-line-strong bg-paper-100">
+                <span class="size-2 rounded-full bg-accent animate-subtle-pulse shadow-[0_0_8px_2px_rgba(52,211,153,0.5)]"></span>
+              </span>
+              <div>
+                <dt class="text-xs text-ink/55">Estado</dt>
+                <dd class="text-sm text-ink">{site.availability}</dd>
+              </div>
+            </div>
+          </dl>
+
+          <!-- Channels -->
+          <div class="mt-6 border-t border-line pt-5">
+            <div class="flex items-center gap-2 text-ink/65">
+              <Icon name="arrow-up-right" size={12} class="text-accent" />
+              <span class="label">Canales directos</span>
+            </div>
+            <ul class="mt-3 space-y-0.5">
+              {
+                channels.map((ch) => (
+                  <li>
+                    <a
+                      href={ch.href}
+                      rel={ch.rel}
+                      target={ch.href.startsWith('mailto') ? undefined : '_blank'}
+                      class="group flex items-center justify-between gap-3 rounded-lg px-2.5 py-2 transition-colors duration-200 hover:bg-white/[0.05]"
+                    >
+                      <span class="flex items-center gap-2.5">
+                        <Icon name={ch.icon} size={14} class="text-ink/55 transition-colors group-hover:text-accent" />
+                        <span class="text-sm text-ink">{ch.label}</span>
+                      </span>
+                      <span class="text-xs text-ink/55 transition-colors group-hover:text-ink/80">
+                        {ch.value}
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <!-- RIGHT: Contact form -->
+        <div
+          class="card-inner flex flex-col p-6 md:col-span-3"
+          data-reveal
+          style="--reveal-delay: 240ms"
+        >
+          <div class="flex items-center gap-2 text-ink/65">
+            <Icon name="mail" size={14} class="text-accent" />
+            <span class="label">Envíame un mensaje</span>
+          </div>
+
+          <form
+            id="contact-form"
+            action={`https://formsubmit.co/${site.email}`}
+            method="POST"
+            class="mt-5 space-y-4"
+          >
+            <!-- Honeypot (anti-spam) -->
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="absolute -left-[9999px]" aria-hidden="true" />
+            <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <!-- Redirect to local /gracias page (JS sets current origin; fallback uses site URL) -->
+            <input type="hidden" name="_next" id="form-next" value={new URL('/gracias', Astro.site ?? 'http://localhost:4321').toString()} />
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="name" class="label-form">Nombre *</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  minlength="2"
+                  placeholder="Tu nombre"
+                  class="input"
+                />
+              </div>
+              <div>
+                <label for="email" class="label-form">Email *</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="tu@email.com"
+                  class="input"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="subject" class="label-form">Asunto</label>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                placeholder="¿De qué hablamos?"
+                class="input"
+              />
+            </div>
+
+            <div>
+              <label for="message" class="label-form">Mensaje *</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                minlength="10"
+                placeholder="Cuéntame sobre tu proyecto..."
+                class="input resize-y"></textarea>
+            </div>
+
+            <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+              <p class="text-xs text-ink/55">
+                * Campos requeridos. Respondo en 24-48h.
+              </p>
+              <button
+                type="submit"
+                id="contact-submit"
+                class="btn-primary justify-center disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                <Icon name="mail" size={16} />
+                <span data-label="default">Enviar mensaje</span>
+                <span data-label="sending" class="hidden">Enviando...</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Ensure the redirect lands on the current origin (handy for dev / preview deploys).
+  const nextInput = document.getElementById('form-next') as HTMLInputElement | null;
+  if (nextInput) {
+    nextInput.value = `${window.location.origin}/gracias`;
+  }
+
+  // Visual loading state while the browser submits the form natively.
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+  const labelDefault = submitBtn?.querySelector('[data-label="default"]') as HTMLElement | null;
+  const labelSending = submitBtn?.querySelector('[data-label="sending"]') as HTMLElement | null;
+
+  form?.addEventListener('submit', () => {
+    if (!submitBtn || !form.checkValidity()) return;
+    submitBtn.disabled = true;
+    labelDefault?.classList.add('hidden');
+    labelSending?.classList.remove('hidden');
+  });
+</script>

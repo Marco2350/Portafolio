@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Icon from '@components/Icon.astro';
+import { site } from '@data/site';
+---
+
+<BaseLayout
+  title="Gracias — Marco Palma"
+  description="Mensaje recibido. Te responderé pronto."
+>
+  <main class="flex min-h-[calc(100vh-6rem)] items-center justify-center px-4 py-20">
+    <div class="mx-auto w-full max-w-xl">
+      <div class="card p-8 md:p-12">
+        <!-- Animated check icon -->
+        <div class="mx-auto flex size-16 items-center justify-center rounded-full bg-accent/10 border border-accent/40 text-accent animate-fade-in-scale">
+          <Icon name="check" size={32} strokeWidth={2.25} />
+        </div>
+
+        <div class="mt-8 text-center animate-fade-up" style="animation-delay: 120ms">
+          <p class="label text-accent">Mensaje enviado</p>
+          <h1 class="display mt-3 text-4xl md:text-5xl">
+            Gracias por <span class="text-accent">escribirme</span>.
+          </h1>
+          <p class="mx-auto mt-5 max-w-prose text-base text-ink/80 md:text-lg">
+            Recibí tu mensaje correctamente. Te responderé en las próximas 24-48 horas
+            a tu correo electrónico. Mientras tanto, échale un vistazo a mis proyectos
+            o vuelve más tarde por nuevas notas del blog.
+          </p>
+        </div>
+
+        <div
+          class="mt-10 flex flex-wrap items-center justify-center gap-3 animate-fade-up"
+          style="animation-delay: 220ms"
+        >
+          <a href="/" class="btn-primary">
+            <Icon name="arrow-right" size={16} class="rotate-180" />
+            Volver al inicio
+          </a>
+          <a href="/#proyectos" class="btn-secondary">
+            Ver proyectos
+            <Icon name="arrow-right" size={16} />
+          </a>
+        </div>
+
+        <!-- Direct email fallback -->
+        <div
+          class="mt-10 border-t border-line pt-6 text-center animate-fade-up"
+          style="animation-delay: 320ms"
+        >
+          <p class="text-xs text-ink/55">
+            ¿Necesitas contactarme directamente?
+          </p>
+          <a
+            href={`mailto:${site.email}`}
+            class="mt-2 inline-flex items-center gap-2 text-sm text-ink/80 transition-colors hover:text-accent"
+          >
+            <Icon name="mail" size={14} />
+            <span class="font-mono">{site.email}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

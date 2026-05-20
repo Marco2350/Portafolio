@@ -1,0 +1,88 @@
+---
+import { site } from '@data/site';
+
+const nav = [
+  { label: 'Inicio',    href: '/#inicio' },
+  { label: 'Sobre mí',  href: '/#sobre-mi' },
+  { label: 'Stack',     href: '/#stack' },
+  { label: 'Proyectos', href: '/#proyectos' },
+  { label: 'Blog',      href: '/blog' },
+  { label: 'Contacto',  href: '/#contacto' },
+];
+---
+
+<header class="fixed left-1/2 top-4 z-50 -translate-x-1/2 px-4 md:top-6">
+  <div class="flex items-center gap-1 rounded-full border border-line-strong bg-paper-100/80 p-1.5 shadow-lg shadow-black/30 backdrop-blur-xl">
+    <a
+      href="/"
+      class="pressable flex items-center gap-2 rounded-full px-3 py-1.5 transition-colors duration-200 hover:bg-white/[0.04]"
+      aria-label="Inicio"
+    >
+      <span class="font-mono text-xs text-ink/50">{'</>'}</span>
+      <span class="text-sm font-medium text-ink">Marco</span>
+    </a>
+
+    <span class="hidden h-5 w-px bg-line-strong md:block"></span>
+
+    <nav class="hidden items-center md:flex" aria-label="Principal">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class="rounded-full px-3 py-1.5 text-sm text-ink/70 transition-colors duration-200 hover:bg-white/[0.04] hover:text-ink"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a
+      href={`mailto:${site.email}`}
+      class="ml-1 hidden items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-paper transition-colors duration-200 hover:bg-ink/85 pressable md:inline-flex"
+    >
+      <span class="size-1.5 rounded-full bg-accent shadow-[0_0_10px_2px_rgba(52,211,153,0.6)]"></span>
+      Hablemos
+    </a>
+
+    <!-- Mobile menu -->
+    <details class="relative md:hidden">
+      <summary
+        class="flex cursor-pointer list-none items-center gap-2 rounded-full px-3 py-1.5 text-sm text-ink/80 transition-colors hover:bg-white/[0.04] [&::-webkit-details-marker]:hidden"
+        aria-label="Abrir menú"
+      >
+        Menú
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="6" x2="20" y2="6"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+      </summary>
+      <div class="absolute right-0 mt-3 w-56 rounded-2xl border border-line-strong bg-paper-100/95 p-3 shadow-xl shadow-black/40 backdrop-blur-xl">
+        <ul class="flex flex-col gap-0.5">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="block rounded-lg px-3 py-2 text-sm text-ink/80 transition-colors hover:bg-white/[0.04] hover:text-ink"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li class="mt-1 border-t border-line pt-2">
+            <a
+              href={`mailto:${site.email}`}
+              class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-accent"
+            >
+              <span class="size-1.5 rounded-full bg-accent"></span>
+              Hablemos
+            </a>
+          </li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</header>

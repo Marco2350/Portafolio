@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import marcoPhoto from '../images/Foto_MarcoPalma_cinturaarriba.png';
+import { site } from '@data/site';
+import Icon from '@components/Icon.astro';
+---
+
+<section id="inicio" class="relative px-4 pb-24 pt-32 md:pt-40">
+  <div class="mx-auto flex max-w-content flex-col items-center text-center">
+    <!-- Avatar -->
+    <div
+      class="relative animate-fade-in-scale"
+      style="animation-delay: 80ms"
+    >
+      <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-accent/30 via-accent/5 to-transparent blur-lg"></div>
+      <div class="relative size-28 overflow-hidden rounded-full border border-line-strong bg-paper-100 md:size-32">
+        <Image
+          src={marcoPhoto}
+          alt="Marco Antonio Palma Rivera"
+          width={400}
+          height={400}
+          loading="eager"
+          class="size-full object-cover"
+        />
+      </div>
+      <span class="absolute bottom-1 right-1 flex size-4 items-center justify-center rounded-full border-2 border-paper bg-paper">
+        <span class="size-2 rounded-full bg-accent animate-subtle-pulse shadow-[0_0_8px_2px_rgba(52,211,153,0.7)]"></span>
+      </span>
+    </div>
+
+    <!-- Availability badge -->
+    <div
+      class="mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong bg-paper-100 px-3 py-1.5 backdrop-blur-md animate-fade-up"
+      style="animation-delay: 160ms"
+    >
+      <span class="size-1.5 rounded-full bg-accent shadow-[0_0_6px_1px_rgba(52,211,153,0.7)]"></span>
+      <span class="text-xs text-ink/85">{site.availability}</span>
+    </div>
+
+    <!-- Name -->
+    <h1
+      class="display mt-6 text-display md:text-display-lg animate-fade-up"
+      style="animation-delay: 240ms"
+    >
+      Marco Antonio
+      <br class="hidden sm:inline" />
+      <span class="text-ink/90">Palma Rivera</span>
+    </h1>
+
+    <!-- Title -->
+    <p
+      class="mt-4 text-base text-ink/75 md:text-lg animate-fade-up"
+      style="animation-delay: 320ms"
+    >
+      {site.title}
+    </p>
+
+    <!-- Bio -->
+    <p
+      class="mt-6 max-w-prose text-balance text-base leading-relaxed text-ink/85 md:text-lg animate-fade-up"
+      style="animation-delay: 400ms"
+    >
+      {site.shortBio}
+    </p>
+
+    <!-- CTAs -->
+    <div
+      class="mt-8 flex flex-wrap items-center justify-center gap-3 animate-fade-up"
+      style="animation-delay: 480ms"
+    >
+      <a href={`mailto:${site.email}`} class="btn-primary">
+        <Icon name="mail" size={16} />
+        Hablemos
+      </a>
+      <a href="#proyectos" class="btn-secondary group">
+        Ver proyectos
+        <Icon name="arrow-right" size={16} class="transition-transform duration-300 group-hover:translate-x-0.5" />
+      </a>
+    </div>
+
+    <!-- Socials -->
+    <div
+      class="mt-8 flex items-center gap-1 animate-fade-up"
+      style="animation-delay: 560ms"
+    >
+      <a
+        href={site.socials.github}
+        target="_blank"
+        rel="me noopener noreferrer"
+        aria-label="GitHub"
+        class="pressable flex size-9 items-center justify-center rounded-full text-ink/75 transition-colors duration-200 hover:bg-white/[0.06] hover:text-ink"
+      >
+        <Icon name="github" size={16} />
+      </a>
+      <a
+        href={site.socials.linkedin}
+        target="_blank"
+        rel="me noopener noreferrer"
+        aria-label="LinkedIn"
+        class="pressable flex size-9 items-center justify-center rounded-full text-ink/75 transition-colors duration-200 hover:bg-white/[0.06] hover:text-ink"
+      >
+        <Icon name="linkedin" size={16} />
+      </a>
+      <a
+        href={site.socials.instagram}
+        target="_blank"
+        rel="me noopener noreferrer"
+        aria-label="Instagram"
+        class="pressable flex size-9 items-center justify-center rounded-full text-ink/75 transition-colors duration-200 hover:bg-white/[0.06] hover:text-ink"
+      >
+        <Icon name="instagram" size={16} />
+      </a>
+      <a
+        href={`mailto:${site.email}`}
+        aria-label="Email"
+        class="pressable flex size-9 items-center justify-center rounded-full text-ink/75 transition-colors duration-200 hover:bg-white/[0.06] hover:text-ink"
+      >
+        <Icon name="mail" size={16} />
+      </a>
+    </div>
+  </div>
+</section>

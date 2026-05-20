@@ -1,0 +1,101 @@
+---
+import { projects } from '@data/projects';
+import Icon from '@components/Icon.astro';
+---
+
+<section id="proyectos" class="px-4 py-16 md:py-24">
+  <div class="mx-auto max-w-content">
+    <!-- Section label -->
+    <div class="mb-8 flex items-center gap-2 text-ink/65" data-reveal>
+      <Icon name="folder" size={14} class="text-accent" />
+      <span class="label">Proyectos seleccionados</span>
+    </div>
+
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4" data-reveal style="--reveal-delay: 80ms">
+      <h2 class="display text-display-sm max-w-2xl md:text-display">
+        Trabajo <span class="text-accent">reciente</span>.
+      </h2>
+      <p class="max-w-md text-sm text-ink/75 md:text-base">
+        Una selección de proyectos donde se cruzan código, diseño y estrategia.
+      </p>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2 md:gap-5">
+      {
+        projects.map((project, i) => {
+          const primary = project.liveUrl ?? project.repoUrl ?? '#';
+          const isExternal = primary !== '#';
+          return (
+            <a
+              href={primary}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+              data-reveal
+              style={`--reveal-delay: ${100 + i * 80}ms`}
+              class="card hover-lift group flex flex-col p-6 md:p-7"
+            >
+              <!-- Header: number + arrow -->
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-xs text-ink/55">
+                    {String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+                  </span>
+                  <span class="size-1 rounded-full bg-ink/30"></span>
+                  <span class="font-mono text-xs text-ink/55">{project.year}</span>
+                </div>
+                <span class="flex size-9 items-center justify-center rounded-full border border-line-strong bg-paper-50 text-ink/70 transition-all duration-300 group-hover:border-accent/40 group-hover:text-accent">
+                  <Icon name="arrow-up-right" size={14} class="transition-transform duration-300 group-hover:rotate-12" />
+                </span>
+              </div>
+
+              <!-- Title + description -->
+              <div class="mt-6 flex-grow">
+                <p class="text-xs uppercase tracking-wider text-ink/55">{project.category}</p>
+                <h3 class="mt-2 text-2xl font-semibold text-ink md:text-3xl">
+                  {project.title}
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-ink/75 md:text-base">
+                  {project.description}
+                </p>
+              </div>
+
+              <!-- Stack chips -->
+              <ul class="mt-6 flex flex-wrap gap-2">
+                {
+                  project.stack.map((tech) => (
+                    <li class="rounded-full border border-line-strong bg-paper-50 px-2.5 py-1 text-xs text-ink/80">
+                      {tech}
+                    </li>
+                  ))
+                }
+              </ul>
+
+              <!-- Link indicators -->
+              {(project.liveUrl || project.repoUrl) && (
+                <div class="mt-5 flex items-center gap-4 border-t border-line pt-4 text-xs text-ink/70">
+                  {project.liveUrl && (
+                    <span class="flex items-center gap-1.5">
+                      <span class="size-1.5 rounded-full bg-accent"></span>
+                      Demo
+                    </span>
+                  )}
+                  {project.repoUrl && (
+                    <span class="flex items-center gap-1.5">
+                      <Icon name="github" size={12} />
+                      Código
+                    </span>
+                  )}
+                </div>
+              )}
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <p class="mt-8 max-w-prose text-xs text-ink/45" data-reveal>
+      <span class="font-mono">Nota</span> — Estos proyectos son placeholders. Actualízalos en
+      <code class="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.85em] text-ink/80">src/data/projects.ts</code>.
+    </p>
+  </div>
+</section>

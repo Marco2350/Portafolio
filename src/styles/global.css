@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+    --bg:       #0A0A0E;
+    --surface:  #17171F;
+    --surface-2:#212129;
+    --fg:       #F4F4F5;
+    --muted:    #A1A1AA;
+    --accent:   #34D399;
+    --line:     rgba(244, 244, 245, 0.09);
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+  }
+
+  /* Ambient backdrop — subtle radial glow centered at top */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -40vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120vw;
+    max-width: 1400px;
+    height: 90vh;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(ellipse 60% 50% at center, rgba(52, 211, 153, 0.06) 0%, transparent 60%);
+    filter: blur(40px);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--bg);
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Display headlines — Geist Sans, bold, tight tracking */
+  .display {
+    font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  /* Monospace label — for metadata, badges, small markers */
+  .label {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+  }
+
+  /* Card surface — the core building block of the design */
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid rgba(244, 244, 245, 0.10);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    isolation: isolate;
+    box-shadow:
+      0 1px 0 0 rgba(244, 244, 245, 0.04) inset,
+      0 20px 40px -20px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Subtle top-edge highlight inside cards (matches the reference) */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(ellipse 80% 50% at center top, rgba(244, 244, 245, 0.07) 0%, transparent 60%);
+    z-index: 0;
+  }
+  .card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Inner card — for nested surfaces inside a .card */
+  .card-inner {
+    background: var(--surface-2);
+    border: 1px solid rgba(244, 244, 245, 0.08);
+    border-radius: 1rem;
+  }
+
+  /* Interactive press feedback */
+  .pressable {
+    transition: transform 160ms var(--ease-out);
+  }
+  .pressable:active {
+    transform: scale(0.98);
+  }
+
+  /* Hairline border in line tone */
+  .hairline {
+    border-color: var(--line);
+  }
+  .hairline-strong {
+    border-color: rgba(244, 244, 245, 0.10);
+  }
+
+  /* Primary CTA — white pill button */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 9999px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 200ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .btn-primary:hover {
+    background: #D4D4D8;
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* Secondary CTA — outlined */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid rgba(244, 244, 245, 0.12);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 200ms var(--ease-out), border-color 200ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .btn-secondary:hover {
+    background: rgba(244, 244, 245, 0.04);
+    border-color: rgba(244, 244, 245, 0.20);
+  }
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+
+  /* Form input — used in contact form */
+  .input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid rgba(244, 244, 245, 0.10);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: var(--fg);
+    font-family: inherit;
+    transition:
+      border-color 200ms var(--ease-out),
+      background 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
+  }
+  .input::placeholder {
+    color: rgba(244, 244, 245, 0.35);
+  }
+  .input:hover {
+    border-color: rgba(244, 244, 245, 0.16);
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #131319;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.10);
+  }
+  .input:invalid:not(:placeholder-shown) {
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+
+  .label-form {
+    display: block;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    color: rgba(244, 244, 245, 0.65);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Link with underline reveal */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 300ms var(--ease-out);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Section content stays above ambient backdrop */
+  main, header, footer {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+@layer utilities {
+  /* Scroll-reveal helper */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 700ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hover-only on devices that hover */
+  @media (hover: hover) and (pointer: fine) {
+    .hover-lift {
+      transition: transform 280ms var(--ease-out), border-color 280ms var(--ease-out), background 280ms var(--ease-out);
+    }
+    .hover-lift:hover {
+      transform: translateY(-3px);
+      border-color: rgba(244, 244, 245, 0.14);
+    }
+  }
+}

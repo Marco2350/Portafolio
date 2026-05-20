@@ -1,0 +1,75 @@
+# ===== Build output =====
+dist/
+.output/
+build/
+
+# ===== Dependencies =====
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# ===== Astro / Vite caches =====
+.astro/
+.vite/
+.cache/
+
+# ===== Logs =====
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ===== Environment variables =====
+.env
+.env.*
+!.env.example
+
+# ===== OS files =====
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+.Trash-*
+
+# ===== Editor / IDE =====
+.vscode/*
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/*.code-snippets
+.idea/
+*.swp
+*.swo
+*~
+.history/
+
+# ===== Local Claude Code skills (reinstalable con npx skills add) =====
+.agents/
+.claude/
+skills-lock.json
+
+# ===== Misc =====
+*.tsbuildinfo
+.eslintcache
+coverage/
+.nyc_output/
+*.local

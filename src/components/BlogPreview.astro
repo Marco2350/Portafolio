@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '@components/Icon.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const fmt = new Intl.DateTimeFormat('es-HN', {
+  year: 'numeric',
+  month: 'short',
+  day: '2-digit',
+});
+---
+
+<section class="px-4 py-16 md:py-24">
+  <div class="mx-auto max-w-content">
+    <!-- Section label -->
+    <div class="mb-8 flex items-center gap-2 text-ink/65" data-reveal>
+      <Icon name="book-open" size={14} class="text-accent" />
+      <span class="label">Notas y artículos</span>
+    </div>
+
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4" data-reveal style="--reveal-delay: 80ms">
+      <h2 class="display text-display-sm max-w-2xl md:text-display">
+        Pensando en voz <span class="text-accent">alta</span>.
+      </h2>
+      <a
+        href="/blog"
+        class="group inline-flex items-center gap-2 text-sm text-ink/80 transition-colors hover:text-ink"
+      >
+        Ver todos
+        <Icon name="arrow-right" size={14} class="transition-transform duration-300 group-hover:translate-x-0.5" />
+      </a>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2 md:gap-5">
+      {
+        posts.map((post, i) => (
+          <a
+            href={`/blog/${post.id}/`}
+            data-reveal
+            style={`--reveal-delay: ${120 + i * 80}ms`}
+            class="card hover-lift group flex flex-col p-6 md:p-7"
+          >
+            <div class="flex items-center justify-between">
+              <time
+                datetime={post.data.pubDate.toISOString()}
+                class="font-mono text-xs text-ink/65"
+              >
+                {fmt.format(post.data.pubDate)}
+              </time>
+              {post.data.readingTime && (
+                <span class="font-mono text-xs text-ink/55">{post.data.readingTime}</span>
+              )}
+            </div>
+
+            <h3 class="mt-4 text-xl font-semibold leading-tight text-ink md:text-2xl">
+              {post.data.title}
+            </h3>
+            <p class="mt-3 flex-grow text-sm leading-relaxed text-ink/75 md:text-base">
+              {post.data.description}
+            </p>
+
+            <div class="mt-5 flex items-center justify-between border-t border-line pt-4">
+              <ul class="flex flex-wrap gap-2">
+                {
+                  post.data.tags.slice(0, 2).map((tag) => (
+                    <li class="rounded-full border border-line-strong bg-paper-50 px-2.5 py-1 text-xs text-ink/80">
+                      {tag}
+                    </li>
+                  ))
+                }
+              </ul>
+              <span class="flex size-8 items-center justify-center rounded-full text-ink/70 transition-all duration-300 group-hover:bg-accent/10 group-hover:text-accent">
+                <Icon name="arrow-up-right" size={14} />
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

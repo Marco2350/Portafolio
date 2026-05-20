@@ -1,0 +1,182 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Icon from '@components/Icon.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const fmt = new Intl.DateTimeFormat('es-HN', {
+  year: 'numeric',
+  month: 'long',
+  day: '2-digit',
+});
+---
+
+<BaseLayout
+  title={`${post.data.title} — Marco Palma`}
+  description={post.data.description}
+>
+  <main class="mx-auto max-w-narrow px-4 pb-32 pt-32 md:pt-40">
+    <a
+      href="/blog"
+      class="inline-flex items-center gap-2 text-sm text-ink/55 transition-colors hover:text-ink"
+    >
+      <Icon name="arrow-right" size={14} class="rotate-180" />
+      Volver al blog
+    </a>
+
+    <article class="mt-10">
+      <header class="border-b border-line pb-10">
+        <div class="flex flex-wrap items-center gap-3">
+          <time
+            datetime={post.data.pubDate.toISOString()}
+            class="font-mono text-xs text-ink/55"
+          >
+            {fmt.format(post.data.pubDate)}
+          </time>
+          {post.data.readingTime && (
+            <span class="font-mono text-xs text-ink/40">· {post.data.readingTime}</span>
+          )}
+        </div>
+
+        <h1 class="display mt-6 text-4xl md:text-5xl">
+          {post.data.title}
+        </h1>
+
+        <p class="mt-5 text-base text-ink/70 md:text-lg">
+          {post.data.description}
+        </p>
+
+        {post.data.tags.length > 0 && (
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {post.data.tags.map((tag) => (
+              <li class="rounded-full border border-line-strong bg-paper-50 px-2.5 py-1 text-xs text-ink/80">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+      </header>
+
+      <div class="prose-editorial mt-10">
+        <Content />
+      </div>
+    </article>
+
+    <!-- Footer CTA -->
+    <div class="card mt-16 p-8">
+      <p class="font-mono text-xs uppercase tracking-wider text-ink/50">¿Te resonó este artículo?</p>
+      <h2 class="display mt-3 text-2xl md:text-3xl">
+        Conversemos algo<span class="text-accent">.</span>
+      </h2>
+      <a href="/#contacto" class="btn-primary mt-6">
+        <Icon name="mail" size={16} />
+        Escríbeme
+      </a>
+    </div>
+  </main>
+</BaseLayout>
+
+<style is:global>
+  /* Prose styles — sans-serif, dark theme */
+  .prose-editorial {
+    color: rgba(244, 244, 245, 0.78);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    font-weight: 400;
+  }
+  .prose-editorial > * + * {
+    margin-top: 1.25rem;
+  }
+  .prose-editorial h2 {
+    font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-top: 3rem;
+    color: #F4F4F5;
+  }
+  .prose-editorial h3 {
+    font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    margin-top: 2.5rem;
+    color: #F4F4F5;
+  }
+  .prose-editorial p {
+    max-width: 68ch;
+  }
+  .prose-editorial a {
+    color: #34D399;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .prose-editorial a:hover { color: #6EE7B7; }
+  .prose-editorial strong  { color: #F4F4F5; font-weight: 600; }
+  .prose-editorial em      { font-style: italic; color: #F4F4F5; }
+  .prose-editorial ul,
+  .prose-editorial ol {
+    padding-left: 1.5rem;
+    margin-top: 1.25rem;
+  }
+  .prose-editorial ul { list-style: disc; }
+  .prose-editorial ol { list-style: decimal; }
+  .prose-editorial li + li { margin-top: 0.5rem; }
+  .prose-editorial blockquote {
+    border-left: 2px solid #34D399;
+    padding-left: 1.25rem;
+    margin: 2rem 0;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: #F4F4F5;
+    font-weight: 500;
+  }
+  .prose-editorial code {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 0.9em;
+    background: rgba(244, 244, 245, 0.06);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    color: #F4F4F5;
+  }
+  .prose-editorial pre {
+    background: #14141B;
+    border: 1px solid rgba(244, 244, 245, 0.06);
+    color: #F4F4F5;
+    padding: 1.25rem 1.5rem;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .prose-editorial pre code {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    color: inherit;
+  }
+  .prose-editorial hr {
+    border: 0;
+    border-top: 1px solid rgba(244, 244, 245, 0.08);
+    margin: 3rem 0;
+  }
+</style>
