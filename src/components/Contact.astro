@@ -8,6 +8,8 @@ const channels = [
   { icon: 'linkedin',  label: 'LinkedIn',  value: 'Marco Palma Rivera',        href: site.socials.linkedin,  rel: 'me noopener noreferrer' },
   { icon: 'instagram', label: 'Instagram', value: '@marco_palma06',            href: site.socials.instagram, rel: 'me noopener noreferrer' },
 ] as const;
+
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 ---
 
 <section id="contacto" class="px-4 py-16 md:py-24">
@@ -119,17 +121,17 @@ const channels = [
 
           <form
             id="contact-form"
-            action={`https://formsubmit.co/${site.email}`}
+            action="https://api.web3forms.com/submit"
             method="POST"
             class="mt-5 space-y-4"
           >
+            <input type="hidden" name="access_key" value={web3formsKey} />
+            <input type="hidden" name="subject" value="Nuevo mensaje desde el portafolio" />
+            <input type="hidden" name="from_name" value="Portafolio · Marco Palma" />
             <!-- Honeypot (anti-spam) -->
-            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="absolute -left-[9999px]" aria-hidden="true" />
-            <input type="hidden" name="_subject" value="Nuevo mensaje desde el portafolio" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="absolute -left-[9999px]" aria-hidden="true" />
             <!-- Redirect to local /gracias page (JS sets current origin; fallback uses site URL) -->
-            <input type="hidden" name="_next" id="form-next" value={new URL('/gracias', Astro.site ?? 'http://localhost:4321').toString()} />
+            <input type="hidden" name="redirect" id="form-next" value={new URL('/gracias', Astro.site ?? 'http://localhost:4321').toString()} />
 
             <div class="grid gap-4 sm:grid-cols-2">
               <div>
@@ -158,10 +160,10 @@ const channels = [
             </div>
 
             <div>
-              <label for="subject" class="label-form">Asunto</label>
+              <label for="asunto" class="label-form">Asunto</label>
               <input
-                id="subject"
-                name="subject"
+                id="asunto"
+                name="asunto"
                 type="text"
                 placeholder="¿De qué hablamos?"
                 class="input"
